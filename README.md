@@ -5,7 +5,7 @@
 Streamlit · Python 3.11–3.13 (compatible wheel required) · TensorFlow 2.22 · 3 CNN architectures · 4 classes · Grad-CAM
 
 **Repository:** [Snatrboy/ML-UAP_Farrel-Juan-Abimanyu](https://github.com/Snatrboy/ML-UAP_Farrel-Juan-Abimanyu)  
-**Live demo:** Add the verified Streamlit Cloud URL after deployment from the main repository.
+**Live demo:** https://satellitelens.streamlit.app/
 
 ## Table of contents
 
@@ -497,15 +497,3 @@ Python, Streamlit Components v2, TensorFlow/Keras, Flask (in-process), NumPy, Pi
 ## Contributors
 
 Farrel Abimanyu — Machine Learning Final Exam project.
-
-Add the verified full names and student IDs of all group members, including your own, before submission. The names and IDs have not been supplied for this package.
-
-## Submission checklist
-
-- Verify unique topic in the class spreadsheet.
-- Test all original models (single, Grad-CAM, batch, CSV).
-- Commit source, documentation, notebook and internal result figures.
-- Verify that README installation instructions work from a fresh clone.
-- Provide the reviewer access to the selected model exports according to dataset/model terms.
-- Deploy and verify public demo, then fill the README and class spreadsheet links.
-- Explain the experiment, limitations, and architecture trade-offs to the assigned assistant.
