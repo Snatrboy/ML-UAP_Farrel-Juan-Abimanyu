@@ -1,4 +1,5 @@
 from __future__ import annotations
+import base64
 import io
 import json
 import os
@@ -162,7 +163,15 @@ def create_app(predictor=None):
                 else:
                     try:
                         im, (w, h) = decode_rgb(data)
-                        row.update(width=w, height=h)
+                        preview = im.copy()
+                        preview.thumbnail((96, 96))
+                        preview_buffer = io.BytesIO()
+                        preview.save(preview_buffer, format="JPEG", quality=72, optimize=True)
+                        row.update(
+                            width=w,
+                            height=h,
+                            preview="data:image/jpeg;base64," + base64.b64encode(preview_buffer.getvalue()).decode("ascii"),
+                        )
                         valid_images.append(im)
                         valid_rows.append(row)
                     except InvalidImage as exc:

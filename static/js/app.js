@@ -794,9 +794,16 @@
       ? rows
           .map((r) => {
             const found = queue.find((x) => x.name === r.filename && x.src);
+            const preview = r.preview || (found && found.src);
             return (
               "<tr><td>" +
-              (found ? '<img src="' + esc(found.src) + '" alt="">' : "") +
+              (preview
+                ? '<img src="' +
+                  esc(preview) +
+                  '" alt="Preview of ' +
+                  esc(r.filename) +
+                  '" loading="lazy">'
+                : '<span class="sl-image-placeholder" aria-hidden="true">IMG</span>') +
               esc(r.filename) +
               "</td><td>" +
               (r.error

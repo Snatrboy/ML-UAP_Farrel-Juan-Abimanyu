@@ -1467,3 +1467,32 @@ body {
 #satellite-lens .sl-gradcam-recorded {
   max-width: min(100%, 450px);
 }
+
+/* Batch result thumbnails also cover images expanded from uploaded ZIP archives. */
+#satellite-lens #sl-batch-table td:first-child {
+  white-space: nowrap;
+}
+#satellite-lens #sl-batch-table td:first-child img {
+  width: 48px;
+  height: 38px;
+  object-fit: cover;
+  vertical-align: middle;
+  margin-right: 9px;
+  border: 1px solid #dedacf;
+  border-radius: 5px;
+  background: #e9e7df;
+}
+#satellite-lens .sl-image-placeholder {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 38px;
+  vertical-align: middle;
+  margin-right: 9px;
+  border: 1px solid #dedacf;
+  border-radius: 5px;
+  background: #eee;
+  color: #666;
+  font-size: 9px;
+  font-weight: 700;
+}
