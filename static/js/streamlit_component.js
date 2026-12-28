@@ -228,7 +228,10 @@ function drawTable(){
  const rows=results.filter(r=>f==='all'||(f==='error'?!!r.error:!r.error&&r.class_index===+f));
  q('#sl-batch-table').innerHTML=rows.length?rows.map(r=>{
   const found=queue.find(x=>x.name===r.filename&&x.src);
-  return '<tr><td>'+(found?'<img src="'+esc(found.src)+'" alt="">':'')+esc(r.filename)+'</td><td>'+(r.error?'—':'<span class="sl-chip" style="background:'+colors[r.class_index]+';color:'+(r.class_index===3?'white':'#151515')+'">'+esc(r.label)+'</span>')+'</td><td>'+(r.error?'—':pc(r.confidence))+'</td><td>'+esc(r.model)+'</td><td>'+(r.error?'<span class="sl-error-cell">'+esc(r.error)+'</span>':'<strong>Complete</strong>')+'</td></tr>'
+  const preview=r.preview||(found&&found.src);
+  return '<tr><td>'+(preview
+    ? '<img class="sl-batch-thumb" src="'+esc(preview)+'" alt="Preview of '+esc(r.filename)+'" loading="lazy">'
+    : '<span class="sl-image-placeholder" aria-hidden="true">IMG</span>')+esc(r.filename)+'</td><td>'+(r.error?'—':'<span class="sl-chip" style="background:'+colors[r.class_index]+';color:'+(r.class_index===3?'white':'#151515')+'">'+esc(r.label)+'</span>')+'</td><td>'+(r.error?'—':pc(r.confidence))+'</td><td>'+esc(r.model)+'</td><td>'+(r.error?'<span class="sl-error-cell">'+esc(r.error)+'</span>':'<strong>Complete</strong>')+'</td></tr>'
  }).join(''):'<tr><td colspan="5">No matching images.</td></tr>';
 }
 q('#sl-batch-filter').onchange=drawTable;
@@ -270,3 +273,4 @@ q('#sl-class-dist').innerHTML=classes.map((c,i)=>'<div class="sl-bar-row"><span>
 q('#sl-class-split').innerHTML=classes.map((c,i)=>{const d=classData[i];return '<tr><td><strong>'+c+'</strong></td><td>'+d.train+'</td><td>'+d.val+'</td><td>'+d.test+'</td><td>'+d.clean+'</td></tr>'}).join('')+'<tr><td><strong>Total</strong></td><td>4,481</td><td>555</td><td>556</td><td>5,592</td></tr>';
 bridge.onStatus(refreshStatus);icons();refreshStatus();
 }
+
